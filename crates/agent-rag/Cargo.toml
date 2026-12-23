@@ -1,0 +1,19 @@
+[package]
+name = "agent-rag"
+description = "Retrieval: Qdrant index and embeddings through Rig."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+rig = { workspace = true }
+rig-qdrant = { workspace = true }
+qdrant-client = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

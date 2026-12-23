@@ -1,0 +1,16 @@
+id = "triage"
+title = "Triage"
+description = "Classify an incoming request and decide whether to answer it or hand it off."
+instructions = """
+Read the request and decide which of these it is: a question you can answer \
+from what you know, a question that needs current data, or an action in \
+another system. Answer the first directly. For the second and third, say \
+which system is needed. If the answer depends on today's date or time, read \
+the clock first.
+"""
+tools = ["clock_now"]
+tags = ["routing"]
+
+[limits]
+max_turns = 4
+max_tool_calls = 4

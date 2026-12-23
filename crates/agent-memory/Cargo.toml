@@ -1,0 +1,21 @@
+[package]
+name = "agent-memory"
+description = "Short-term and long-term memory on TiKV, plus an in-process backend for dev and tests."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+rig-memory = { workspace = true }
+tikv-client = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "agent-macros"
+description = "Proc-macro micro-DSL: compile-time checked identifiers and tool metadata."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { workspace = true }
+quote = { workspace = true }
+proc-macro2 = { workspace = true }
+
+[lints]
+workspace = true

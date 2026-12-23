@@ -1,0 +1,19 @@
+[package]
+name = "agent-a2a"
+description = "Agent card (TOML -> A2A JSON) and the A2A JSON-RPC envelope."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+agent-skills = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

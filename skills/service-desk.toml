@@ -1,0 +1,16 @@
+id = "service-desk"
+title = "Service desk"
+description = "Look up or change data in a registered external service."
+instructions = """
+When a request needs data or an action that lives in another system, call \
+the matching registered service. Name the service and method you used in \
+your answer. If the call fails, report the failure exactly; do not guess \
+the result.
+"""
+tools = ["service_call"]
+tags = ["services"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8
+requires_approval = true

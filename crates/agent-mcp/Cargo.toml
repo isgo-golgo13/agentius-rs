@@ -1,0 +1,18 @@
+[package]
+name = "agent-mcp"
+description = "MCP client: tools from a catalog of MCP servers, as Rig dynamic tools."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+rig = { workspace = true }
+rmcp = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,108 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The frontend is a wasm crate built by trunk (`make ui` / `make build`),
+# so plain `cargo build` skips it.
+default-members = [
+    "crates/agent-core",
+    "crates/agent-macros",
+    "crates/agent-skills",
+    "crates/agent-tools",
+    "crates/agent-mcp",
+    "crates/agent-memory",
+    "crates/agent-data",
+    "crates/agent-rag",
+    "crates/agent-objects",
+    "crates/agent-a2a",
+    "crates/agent-runtime",
+    "crates/agent-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license-file = "LICENSE"
+publish = false
+repository = "https://github.com/isgo-golgo13/agentius-rs"
+
+[workspace.dependencies]
+# --- workspace crates -------------------------------------------------------
+agent-core = { path = "crates/agent-core" }
+agent-macros = { path = "crates/agent-macros" }
+agent-skills = { path = "crates/agent-skills" }
+agent-tools = { path = "crates/agent-tools" }
+agent-mcp = { path = "crates/agent-mcp" }
+agent-memory = { path = "crates/agent-memory" }
+agent-data = { path = "crates/agent-data" }
+agent-rag = { path = "crates/agent-rag" }
+agent-objects = { path = "crates/agent-objects" }
+agent-a2a = { path = "crates/agent-a2a" }
+agent-runtime = { path = "crates/agent-runtime" }
+
+# --- agent framework --------------------------------------------------------
+rig = { version = "0.47.2", default-features = false, features = [
+    "agent",
+    "derive",
+    "reqwest",
+    "rustls",
+    "memory",
+    "qdrant",
+    "rmcp",
+] }
+rig-qdrant = { version = "0.47.2", default-features = false }
+rig-memory = { version = "0.47.2", default-features = false }
+rmcp = { version = "3.16", default-features = false, features = [
+    "client",
+    "reqwest",
+    "transport-streamable-http-client-reqwest",
+] }
+
+# --- stores -----------------------------------------------------------------
+tikv-client = "0.4.0"
+scylla = "1.10"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres"] }
+qdrant-client = "1.21"
+object_store = { version = "0.14", features = ["aws"] }
+arrow = { version = "60", default-features = false }
+parquet = { version = "60", default-features = false, features = ["arrow"] }
+
+# --- async / web ------------------------------------------------------------
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net"] }
+futures = "0.3"
+axum = "0.8"
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+leptos = { version = "0.8", features = ["csr"] }
+leptos_router = "0.8"
+gloo-net = { version = "0.6", default-features = false, features = ["http", "json"] }
+
+# --- foundations ------------------------------------------------------------
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+thiserror = "2"
+anyhow = "1"
+bytes = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+
+# --- proc-macro -------------------------------------------------------------
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

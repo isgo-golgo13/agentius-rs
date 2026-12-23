@@ -1,0 +1,21 @@
+# The agent card. The server validates this file at boot and publishes it,
+# with the loaded skills, at /.well-known/agent-card.json.
+
+name = "agentius"
+description = "Reference single agent: skills as typed TOML, tools, memory, retrieval."
+version = "0.1.0"
+input_modes = ["text/plain"]
+output_modes = ["text/plain"]
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[capabilities]
+streaming = false
+push_notifications = false
+
+# Only JSONRPC and HTTP+JSON are accepted.
+[[interfaces]]
+url = "http://localhost:8080/a2a"
+binding = "JSONRPC"

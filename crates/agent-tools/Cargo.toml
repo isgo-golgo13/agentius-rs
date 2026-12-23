@@ -1,0 +1,22 @@
+[package]
+name = "agent-tools"
+description = "Rig Tool implementations: built-ins and typed calls to external microservices."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+agent-macros = { workspace = true }
+rig = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[lints]
+workspace = true

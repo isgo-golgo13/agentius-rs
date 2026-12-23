@@ -1,0 +1,22 @@
+[package]
+name = "agent-data"
+description = "Structured data: ScyllaDB and Postgres behind one port."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+tracing = { workspace = true }
+scylla = { workspace = true, optional = true }
+sqlx = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[features]
+default = ["scylla", "postgres"]
+scylla = ["dep:scylla"]
+postgres = ["dep:sqlx"]

@@ -1,0 +1,21 @@
+[package]
+name = "agent-runtime"
+description = "Assembles the Rig agent: model, preamble, skills, tools, memory, hooks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+agent-skills = { workspace = true }
+agent-tools = { workspace = true }
+agent-memory = { workspace = true }
+rig = { workspace = true }
+rig-memory = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

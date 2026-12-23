@@ -1,0 +1,29 @@
+# Build context is the repository root:
+#   podman build -f containers/Containerfile -t agentius .
+
+FROM docker.io/library/rust:1-bookworm AS build
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install trunk --locked
+WORKDIR /src
+COPY . .
+RUN cargo build --release -p agent-server \
+    && cd crates/agent-frontend \
+    && trunk build --release
+
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --no-create-home agentius
+WORKDIR /app
+COPY --from=build /src/target/release/agentius /app/agentius
+COPY --from=build /src/crates/agent-frontend/dist /app/dist
+COPY skills /app/skills
+COPY agent-card.toml /app/agent-card.toml
+ENV BIND=0.0.0.0:8080 \
+    FRONTEND_DIST=/app/dist \
+    SKILLS_DIR=/app/skills \
+    AGENT_CARD=/app/agent-card.toml
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["/app/agentius"]
